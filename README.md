@@ -47,7 +47,7 @@ Experienced in designing and validating end-to-end industrial automation and mec
   * **BMS Safety Sequence:** Implemented start permissives (drum water level, false-flame check, atomization pressure, residue temp > 90 °C), 60 s Pre-Purge, 5 s Trial for Ignition (TFI) with flame latching, Warming-Up low-fire hold (> 1.5 bar), and 60 s Post-Purge aligned with NFPA 85 / JIS B-8201 standards.
   * **Dual-Platform SIL & HIL Validation:** Verified safety interlocks virtually in **Omron CX-Simulator** (SIL) and validated closed-loop proportional PID execution inside a 250 ms Periodic Task on a physical **Allen-Bradley RSLogix 5000 trainer** (HIL) using 0–10 V analog I/O rigs.
 * **Tech Stack:** `Omron CX-One` `Allen-Bradley RSLogix 5000` `Ladder Diagram` `PID Control` `BMS` `SIL & HIL`
-* 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/NAMA_REPO_BOILER)**
+* 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/BMS-Combustion-Control-Boiler)**
 
 ---
 
@@ -58,7 +58,7 @@ Experienced in designing and validating end-to-end industrial automation and mec
   * **Real-Time Dynamic Configuration:** Enabled operators to adjust lane green durations (`D1`–`D3`), yellow transition (`D4`), and all-red delay (`D5`) directly from the HMI, auto-initialized on first scan (`A200.11`)[cite: 1].
   * **Multi-Lane Safety Interlock:** Layered Normally Closed (NC) interlocks across green outputs prevent conflicting green signals, paired with a master `STOP` reset (`W0.01`)[cite: 1].
 * **Tech Stack:** `Omron CX-Programmer` `CX-Designer` `Ladder Logic` `State-Machine` `HMI`[cite: 1]
-* 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/NAMA_REPO_TRAFFIC_LIGHT)**
+* 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/Omron-PLC-3Way-Traffic-Light-HMI)**
 
 ---
 
