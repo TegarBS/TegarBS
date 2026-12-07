@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tegar Bayu Segara — Portofolio</title>
+<meta name="description" content="Portofolio proyek Tegar Bayu Segara (TegarBS) yang diambil langsung dari repositori publik GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --ink: #121c26;
+    --muted: #55626f;
+    --line: #d8dde3;
+    --accent: #1f3fd1;
+    --accent-ink: #ffffff;
+    --focus: #1f3fd1;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f151c;
+      --surface: #151d26;
+      --ink: #e8edf2;
+      --muted: #9aa7b4;
+      --line: #27323d;
+      --accent: #7f98ff;
+      --accent-ink: #0f151c;
+      --focus: #9fb2ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f151c;
+    --surface: #151d26;
+    --ink: #e8edf2;
+    --muted: #9aa7b4;
+    --line: #27323d;
+    --accent: #7f98ff;
+    --accent-ink: #0f151c;
+    --focus: #9fb2ff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { width: min(960px, 100% - 40px); margin-inline: auto; }
+
+  /* Header */
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; gap: 16px;
+  }
+  .brand { font-weight: 600; text-decoration: none; letter-spacing: .01em; }
+  nav { display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .theme-btn {
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .theme-btn:hover { color: var(--ink); border-color: var(--muted); }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 168px; gap: 56px; align-items: start; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.8rem, 7.5vw, 5.4rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin: 0 0 28px;
+  }
+  .hero .bio {
+    font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin: 0 0 28px;
+  }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 32px; padding: 0; list-style: none;
+    font-size: 15px; color: var(--muted);
+  }
+  .facts strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 500; font-size: 16px;
+    padding: 11px 20px; border-radius: 6px; border: 1px solid var(--ink);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost:hover { background: var(--surface); }
+  .avatar {
+    width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--line); background: var(--surface); display: block;
+  }
+  .avatar-fallback {
+    width: 168px; height: 168px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface); display: grid; place-items: center;
+    font-family: var(--serif); font-size: 3rem; color: var(--muted);
+  }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 2rem; letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+  .lede { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  /* Language bar */
+  .langbar {
+    display: flex; height: 14px; border-radius: 7px; overflow: hidden;
+    background: var(--line); margin-bottom: 18px;
+  }
+  .langbar span { display: block; height: 100%; }
+  .langlegend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .langlegend li { display: flex; align-items: center; gap: 8px; }
+  .langlegend .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .langlegend .pct { color: var(--muted); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; }
+  .chip {
+    font: inherit; font-size: 14px; padding: 5px 14px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--muted); border: 1px solid var(--line);
+  }
+  .chip:hover { color: var(--ink); border-color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .controls { display: flex; gap: 16px; align-items: center; font-size: 14px; color: var(--muted); }
+  .controls select {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+  }
+  .controls label.check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  /* Repo list */
+  .repos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .repo {
+    display: grid; grid-template-columns: 1fr 130px 70px 110px; gap: 8px 20px;
+    padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline;
+  }
+  .repo h3 { margin: 0; font-size: 1.12rem; font-weight: 600; }
+  .repo h3 a { text-decoration: none; }
+  .repo h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .repo p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; max-width: 58ch; }
+  .repo .meta { font-size: 14.5px; color: var(--muted); }
+  .repo .lang { display: flex; align-items: center; gap: 8px; }
+  .repo .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--muted); }
+  .repo .num { font-variant-numeric: tabular-nums; }
+  .tag {
+    display: inline-block; font-size: 12.5px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 8px; vertical-align: 2px;
+    font-weight: 400;
+  }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .topics span { font-size: 13px; color: var(--accent); background: transparent; }
+  .topics span::before { content: "#"; opacity: .6; }
+
+  .status {
+    padding: 28px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted);
+    background: var(--surface);
+  }
+  .status strong { color: var(--ink); }
+  .status a { color: var(--accent); }
+
+  /* Contact */
+  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .contact-list a { color: var(--accent); text-underline-offset: 3px; }
+  footer { padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 56px 0 48px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .avatar, .avatar-fallback { width: 96px; height: 96px; font-size: 1.8rem; order: -1; }
+    nav { display: none; }
+    .repo { grid-template-columns: 1fr 1fr; }
+    .repo .main { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#atas" id="brand">Tegar Bayu Segara</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#proyek">Proyek</a>
+      <a href="#bahasa">Bahasa</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti tema">Tema</button>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1 id="name">Tegar Bayu Segara</h1>
+        <p class="bio" id="bio">Memuat profil dari GitHub…</p>
+        <ul class="facts" id="facts"></ul>
+        <div class="actions">
+          <a class="btn primary" id="ghLink" href="https://github.com/TegarBS" rel="noopener">Lihat profil GitHub</a>
+          <a class="btn ghost" href="#proyek">Lihat proyek</a>
+        </div>
+      </div>
+      <div id="avatarSlot"></div>
+    </div>
+  </div>
+
+  <section id="proyek" aria-labelledby="h-proyek">
+    <div class="wrap">
+      <h2 id="h-proyek">Proyek</h2>
+      <p class="lede">Daftar ini dibaca langsung dari repositori publik di GitHub, jadi selalu mengikuti kondisi terbaru.</p>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filter bahasa"></div>
+        <div class="controls">
+          <label>Urutkan
+            <select id="sort">
+              <option value="updated">Terbaru diperbarui</option>
+              <option value="stars">Bintang terbanyak</option>
+              <option value="name">Nama (A–Z)</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="forks"> Sertakan fork</label>
+        </div>
+      </div>
+      <div id="repoArea" aria-live="polite">
+        <div class="status">Memuat repositori…</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bahasa" aria-labelledby="h-bahasa">
+    <div class="wrap">
+      <h2 id="h-bahasa">Bahasa pemrograman</h2>
+      <p class="lede">Sebaran bahasa utama dari repositori yang ditampilkan di atas.</p>
+      <div id="langArea"><div class="status">Memuat data bahasa…</div></div>
+    </div>
+  </section>
+
+  <section id="kontak" aria-labelledby="h-kontak">
+    <div class="wrap">
+      <h2 id="h-kontak">Kontak</h2>
+      <p class="lede">Untuk kolaborasi atau pertanyaan, hubungi lewat tautan berikut.</p>
+      <ul class="contact-list" id="contactList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Data diambil dari API publik GitHub. Halaman ini hanya membaca data dan tidak mengubah repositori apa pun.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ====== Pengaturan: ubah di sini ====== */
+  var CONFIG = {
+    username: "TegarBS",
+    displayName: "Tegar Bayu Segara",
+    hiddenRepos: [],          // contoh: ["TegarBS", "belajar-git"] untuk menyembunyikan repo tertentu
+    hideProfileRepo: true     // sembunyikan repo bernama sama dengan username (README profil)
+  };
+  /* ====================================== */
+
+  var LANG_COLORS = {
+    "JavaScript": "#c9a227", "TypeScript": "#2f74c0", "Python": "#3572a5", "HTML": "#d9532b",
+    "CSS": "#6b4fbb", "PHP": "#6a7bb5", "Java": "#b07219", "Kotlin": "#a97bff", "Dart": "#00a3b8",
+    "C": "#555a63", "C++": "#d1447f", "C#": "#2e8b3d", "Go": "#00a7c4", "Rust": "#a0522d",
+    "Shell": "#4caf50", "Jupyter Notebook": "#da5b0b", "Vue": "#3fa877", "Blade": "#e0473e",
+    "SCSS": "#c6538c", "Swift": "#e8603c", "Ruby": "#a91e50", "R": "#2a6fb0"
+  };
+  var FALLBACK_COLOR = "#7a8794";
+
+  var state = { repos: [], lang: "all", sort: "updated", forks: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, props, children) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === "text") n.textContent = props[k];
+      else if (k === "class") n.className = props[k];
+      else n.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function colorOf(lang) { return LANG_COLORS[lang] || FALLBACK_COLOR; }
+
+  /* ---- Tema ---- */
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  $("themeBtn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  /* ---- Ambil data (GET saja, hanya baca) ---- */
+  function cachedJson(key, url) {
+    try {
+      var raw = sessionStorage.getItem(key);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (Date.now() - obj.t < 10 * 60 * 1000) return Promise.resolve(obj.d);
+      }
+    } catch (e) {}
+    return fetch(url, { headers: { "Accept": "application/vnd.github+json" } }).then(function (r) {
+      if (!r.ok) {
+        var err = new Error("HTTP " + r.status);
+        err.status = r.status;
+        throw err;
+      }
+      return r.json();
+    }).then(function (d) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
+  var base = "https://api.github.com/users/" + encodeURIComponent(CONFIG.username);
+
+  Promise.allSettled([
+    cachedJson("gh-user", base),
+    cachedJson("gh-repos", base + "/repos?per_page=100&sort=updated&type=owner")
+  ]).then(function (res) {
+    if (res[0].status === "fulfilled") renderProfile(res[0].value);
+    else renderProfile(null);
+
+    if (res[1].status === "fulfilled") {
+      state.repos = res[1].value.filter(function (r) {
+        if (CONFIG.hiddenRepos.indexOf(r.name) !== -1) return false;
+        if (CONFIG.hideProfileRepo && r.name.toLowerCase() === CONFIG.username.toLowerCase()) return false;
+        return true;
+      });
+      renderAll();
+    } else {
+      renderError(res[1].reason);
+    }
+  });
+
+  /* ---- Profil ---- */
+  function renderProfile(u) {
+    var name = (u && u.name) || CONFIG.displayName;
+    $("name").textContent = name;
+    document.title = name + " — Portofolio";
+    $("brand").textContent = name;
+    $("ghLink").href = (u && u.html_url) || ("https://github.com/" + CONFIG.username);
+
+    $("bio").textContent = (u && u.bio) ||
+      "Pengembang yang membangun proyek di GitHub. Jelajahi proyek-proyek di bawah ini.";
+
+    var facts = $("facts");
+    facts.textContent = "";
+    function fact(strong, rest) {
+      var li = el("li");
+      li.appendChild(el("strong", { text: strong }));
+      li.appendChild(document.createTextNode(" " + rest));
+      facts.appendChild(li);
+    }
+    if (u) {
+      if (u.location) facts.appendChild(el("li", { text: u.location }));
+      if (typeof u.public_repos === "number") fact(String(u.public_repos), "repositori publik");
+      if (typeof u.followers === "number") fact(String(u.followers), "pengikut");
+      if (u.created_at) facts.appendChild(el("li", { text: "Di GitHub sejak " + new Date(u.created_at).getFullYear() }));
+    }
+
+    var slot = $("avatarSlot");
+    slot.textContent = "";
+    var initials = name.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+    var img = el("img", {
+      "class": "avatar", alt: "Foto profil " + name,
+      src: (u && u.avatar_url) || ("https://github.com/" + CONFIG.username + ".png"),
+      width: "168", height: "168"
+    });
+    img.addEventListener("error", function () {
+      slot.textContent = "";
+      slot.appendChild(el("div", { "class": "avatar-fallback", "aria-hidden": "true", text: initials }));
+    });
+    slot.appendChild(img);
+
+    var c = $("contactList");
+    c.textContent = "";
+    function link(label, href) {
+      var li = el("li");
+      li.appendChild(document.createTextNode(label + ": "));
+      li.appendChild(el("a", { href: href, rel: "noopener", text: href.replace(/^mailto:|^https?:\/\//, "") }));
+      c.appendChild(li);
+    }
+    link("GitHub", (u && u.html_url) || ("https://github.com/" + CONFIG.username));
+    if (u && u.email) link("Email", "mailto:" + u.email);
+    if (u && u.blog) link("Situs web", /^https?:\/\//.test(u.blog) ? u.blog : "https://" + u.blog);
+    if (u && u.twitter_username) link("X", "https://x.com/" + u.twitter_username);
+  }
+
+  /* ---- Daftar repo ---- */
+  function visibleRepos() {
+    var list = state.repos.filter(function (r) { return state.forks || !r.fork; });
+    var byLang = state.lang === "all" ? list : list.filter(function (r) { return (r.language || "Lainnya") === state.lang; });
+    var s = state.sort;
+    byLang = byLang.slice().sort(function (a, b) {
+      if (s === "stars") return b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at);
+      if (s === "name") return a.name.localeCompare(b.name);
+      return new Date(b.pushed_at) - new Date(a.pushed_at);
+    });
+    return { all: list, shown: byLang };
+  }
+
+  function relTime(iso) {
+    var d = (new Date(iso).getTime() - Date.now()) / 1000;
+    var rtf = new Intl.RelativeTimeFormat("id", { numeric: "auto" });
+    var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (var i = 0; i < units.length; i++) {
+      if (Math.abs(d) >= units[i][1]) return rtf.format(Math.round(d / units[i][1]), units[i][0]);
+    }
+    return "baru saja";
+  }
+
+  function renderAll() {
+    var v = visibleRepos();
+    renderChips(v.all);
+    renderRepos(v.shown);
+    renderLanguages(v.all);
+  }
+
+  function renderChips(list) {
+    var counts = {};
+    list.forEach(function (r) { var l = r.language || "Lainnya"; counts[l] = (counts[l] || 0) + 1; });
+    var langs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (state.lang !== "all" && !counts[state.lang]) state.lang = "all";
+    var box = $("chips");
+    box.textContent = "";
+    function chip(value, label) {
+      var b = el("button", { type: "button", "class": "chip", "aria-pressed": String(state.lang === value), text: label });
+      b.addEventListener("click", function () { state.lang = value; renderAll(); });
+      box.appendChild(b);
+    }
+    chip("all", "Semua (" + list.length + ")");
+    langs.forEach(function (l) { chip(l, l + " (" + counts[l] + ")"); });
+  }
+
+  function renderRepos(list) {
+    var area = $("repoArea");
+    area.textContent = "";
+    if (!list.length) {
+      area.appendChild(el("div", { "class": "status", text: "Tidak ada repositori yang cocok dengan filter ini." }));
+      return;
+    }
+    var ul = el("ul", { "class": "repos" });
+    list.forEach(function (r) {
+      var title = el("h3");
+      title.appendChild(el("a", { href: r.html_url, rel: "noopener", text: r.name }));
+      if (r.fork) title.appendChild(el("span", { "class": "tag", text: "fork" }));
+      if (r.archived) title.appendChild(el("span", { "class": "tag", text: "arsip" }));
+
+      var main = el("div", { "class": "main" }, [title]);
+      main.appendChild(el("p", { text: r.description || "Belum ada deskripsi." }));
+      if (r.topics && r.topics.length) {
+        var t = el("div", { "class": "topics" });
+        r.topics.slice(0, 6).forEach(function (x) { t.appendChild(el("span", { text: x })); });
+        main.appendChild(t);
+      }
+      if (r.homepage) {
+        var hp = /^https?:\/\//.test(r.homepage) ? r.homepage : "https://" + r.homepage;
+        var p = el("p");
+        p.appendChild(el("a", { href: hp, rel: "noopener", text: "Buka demo", style: "color:var(--accent)" }));
+        main.appendChild(p);
+      }
+
+      var lang = el("div", { "class": "meta lang" });
+      var dot = el("span", { "class": "dot" });
+      dot.style.background = r.language ? colorOf(r.language) : "var(--line)";
+      lang.appendChild(dot);
+      lang.appendChild(document.createTextNode(r.language || "—"));
+
+      var stars = el("div", { "class": "meta num", title: "Bintang", text: "★ " + r.stargazers_count });
+      var upd = el("div", { "class": "meta", text: "Diperbarui " + relTime(r.pushed_at || r.updated_at) });
+
+      ul.appendChild(el("li", { "class": "repo" }, [main, lang, stars, upd]));
+    });
+    area.appendChild(ul);
+  }
+
+  function renderLanguages(list) {
+    var area = $("langArea");
+    area.textContent = "";
+    var counts = {}, total = 0;
+    list.forEach(function (r) { if (r.language) { counts[r.language] = (counts[r.language] || 0) + 1; total++; } });
+    if (!total) {
+      area.appendChild(el("div", { "class": "status", text: "Belum ada data bahasa dari repositori." }));
+      return;
+    }
+    var langs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var bar = el("div", { "class": "langbar", role: "img", "aria-label": "Sebaran bahasa: " + langs.map(function (l) { return l + " " + Math.round(counts[l] / total * 100) + "%"; }).join(", ") });
+    var legend = el("ul", { "class": "langlegend" });
+    langs.forEach(function (l) {
+      var seg = el("span");
+      seg.style.width = (counts[l] / total * 100) + "%";
+      seg.style.background = colorOf(l);
+      bar.appendChild(seg);
+
+      var dot = el("span", { "class": "dot" });
+      dot.style.background = colorOf(l);
+      legend.appendChild(el("li", {}, [dot, el("span", { text: l }), el("span", { "class": "pct", text: Math.round(counts[l] / total * 100) + "%" })]));
+    });
+    area.appendChild(bar);
+    area.appendChild(legend);
+  }
+
+  function renderError(err) {
+    var rate = err && (err.status === 403 || err.status === 429);
+    var box = el("div", { "class": "status" });
+    box.appendChild(el("strong", { text: rate ? "Batas permintaan GitHub tercapai. " : "Repositori belum bisa dimuat. " }));
+    box.appendChild(document.createTextNode(rate
+      ? "Coba muat ulang beberapa menit lagi, atau lihat langsung di "
+      : "Periksa koneksi internet lalu muat ulang, atau lihat langsung di "));
+    box.appendChild(el("a", { href: "https://github.com/" + CONFIG.username + "?tab=repositories", rel: "noopener", text: "halaman repositori GitHub" }));
+    box.appendChild(document.createTextNode("."));
+    $("repoArea").textContent = "";
+    $("repoArea").appendChild(box);
+    $("langArea").textContent = "";
+    $("langArea").appendChild(el("div", { "class": "status", text: "Data bahasa menunggu daftar repositori berhasil dimuat." }));
+    $("chips").textContent = "";
+  }
+
+  /* ---- Kontrol ---- */
+  $("sort").addEventListener("change", function (e) { state.sort = e.target.value; renderAll(); });
+  $("forks").addEventListener("change", function (e) { state.forks = e.target.checked; renderAll(); });
+})();
+</script>
+</body>
+</html>
