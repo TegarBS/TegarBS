@@ -55,13 +55,15 @@ Experienced in designing and validating end-to-end industrial automation and mec
 #### 3. 🔄 Automated Turntable Sorting System (CODESYS V3 & Factory I/O)
 > *3D Virtual Commissioning — IEC 61131-3 Integer Step Programming (`GVL.InState : INT`) via OPC UA*
 
+<img width="640" height="293" alt="Screenshot 2026-12-17 165714" src="https://github.com/user-attachments/assets/4e7fbbe3-5e7b-44d6-9458-927a6d250d81" />
+
 - **Overview:** Developed and simulated an automated **turntable sorting system** using **CODESYS V3 (Ladder Diagram)** integrated with a 3D virtual plant in **Factory I/O** over **OPC UA (`opc.tcp://localhost:4840`)** to detect and sort high and low boxes into separate exit lanes.
 - **Key Engineering Highlights:**
   - **Integer Step Programming (FSM):** Structured 14 rungs of Ladder Logic around a single integer state variable (`GVL.InState`: `0`, `10`, `20`, `30`, `40`, `50`), eliminating *double-coil* conflicts and simplifying online debugging.
   - **Optical Height Classification & Branching:** Evaluated `HighBox` and `LowBox` sensors at `State 20`, latched classification flags (`HighState`/`LowState`), rotated the turntable at `State 30`, and routed parts to separate exits (`State 40` via `Load` vs `State 50` via `Unload`).
   - **OPC UA Real-Time Co-Simulation:** Mapped 21 I/O and control tags between `CODESYS Control Win V3` and `Factory I/O`, featuring fail-safe NC `Stop` reset and closed-loop cycle restarting on falling-edge exit detection (`AtLeftExit`/`AtRightExit`).
 - **Tech Stack:** `CODESYS V3` `Factory I/O` `Ladder Diagram` `OPC UA` `Integer Step (FSM)` `Virtual Commissioning`
-- 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/codesys-factoryio-turntable-sorting)**
+- 👉 **[View Repository & Full Documentation](https://github.com/TegarBS/Automated-Turntable-Sorting-System)**
 
 ---
 
@@ -78,5 +80,5 @@ Experienced in designing and validating end-to-end industrial automation and mec
 ### 📫 Connect With Me
 
 - **GitHub:** [github.com/TegarBS](https://github.com/TegarBS)
-- **LinkedIn:** [linkedin.com/in/tegar-bayu-segara-069422243](https://www.linkedin.com/in/tegar-bayu-segara-069422243)
+- **LinkedIn:** [linkedin.com/in/tegar-bayu-segara-069422243](https://www.linkedin.com/in/tegar-bayu-segara)
 - **Email:** segarabayu41@gmail.com
